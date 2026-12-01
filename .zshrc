@@ -44,3 +44,7 @@ cargo() {
 }
 export PATH="$HOME/.cargo/bin:$PATH"
 set -a; source "/Users/radwankar/bridge/.env"; set +a
+# Run tmuxtui from the current local checkout.
+tmuxtui() {
+  cargo run --quiet --manifest-path /Users/radwankar/tmuxtui/Cargo.toml -- "$@"
+}
