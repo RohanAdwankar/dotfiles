@@ -4,47 +4,27 @@ unset timestamp_prompt
 autoload -Uz compinit
 compinit
 
-export PATH="$HOME/.local/bin:$PATH"
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-alias dotfiles='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
-alias vi='/opt/homebrew/bin/nvim'
-alias sot=~/bin/stream
+export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/go/bin:/opt/homebrew/opt/python@3.14/libexec/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+dotfiles() { git -C "${${(%):-%x}:A:h}" "$@"; }
+alias vi=nvim
 alias gitt='git log --oneline --graph --all'
-alias python='~/.local/bin/python3.13'
-alias python3='~/.local/bin/python3.13'
-export PATH="$HOME/go/bin:$PATH"
-export JAVA_HOME=/Library/java8home
-export PATH="$JAVA_HOME/bin:$PATH"
+alias python=python3
 alias ls='ls -ltra'
-export PNPM_HOME="/Users/rohanadwankar/Library/pnpm"
-case ":$PATH:" in
-  *":$PNPM_HOME:"*) ;;
-  *) export PATH="$PNPM_HOME:$PATH" ;;
-esac
 alias codex='codex --yolo'
 alias rg='rg -Sn'
-alias n='~/newt/target/debug/newts'
+alias n=newts
 alias s='vi $(mktemp -p ~/scratch)'
-alias rm='trash'
+alias rm=trash
 alias check='git add . && git commit -m "checkpoint"'
 export HISTSIZE=10000
-[ -f "$HOME/.config/zsh/secrets.zsh" ] && source "$HOME/.config/zsh/secrets.zsh"
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
 zstyle ':completion:*' menu select
 
 cargo() {
-  if [ "$1" = "init" ]; then
+  if [[ "${1:-}" == init ]]; then
     shift
-    ~/rohanrust/target/release/cargo-init-rohan "$@"
+    cargo-init-rohan "$@"
   else
     command cargo "$@"
   fi
-}
-export PATH="$HOME/.cargo/bin:$PATH"
-set -a; source "/Users/radwankar/bridge/.env"; set +a
-# Run tmuxtui from the current local checkout.
-tmuxtui() {
-  cargo run --quiet --manifest-path /Users/radwankar/tmuxtui/Cargo.toml -- "$@"
 }

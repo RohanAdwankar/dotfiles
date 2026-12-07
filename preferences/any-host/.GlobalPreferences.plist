@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AppleInterfaceStyle</key>
+	<string>Dark</string>
+	<key>AppleLanguages</key>
+	<array>
+		<string>en-US</string>
+	</array>
+	<key>AppleLocale</key>
+	<string>en_US</string>
+	<key>AppleMiniaturizeOnDoubleClick</key>
+	<false/>
+	<key>ApplePressAndHoldEnabled</key>
+	<false/>
+	<key>InitialKeyRepeat</key>
+	<real>15.0</real>
+	<key>KeyRepeat</key>
+	<real>2.0</real>
+	<key>NSAutomaticCapitalizationEnabled</key>
+	<false/>
+	<key>NSAutomaticPeriodSubstitutionEnabled</key>
+	<false/>
+	<key>NSAutomaticSpellingCorrectionEnabled</key>
+	<false/>
+	<key>WebAutomaticSpellingCorrectionEnabled</key>
+	<false/>
+	<key>com.apple.sound.beep.flash</key>
+	<integer>0</integer>
+	<key>com.apple.springing.delay</key>
+	<real>0.5</real>
+	<key>com.apple.springing.enabled</key>
+	<true/>
+	<key>com.apple.trackpad.forceClick</key>
+	<true/>
+</dict>
+</plist>
